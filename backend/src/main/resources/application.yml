@@ -1,0 +1,24 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:postgresql://ep-dawn-bread-birkav10-pooler.c-5.ap-southeast-1.aws.neon.tech:5432/settle-up?sslmode=require&channel_binding=require
+    username: neondb_owner
+    password: npg_lgKTi3AVjS9m
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-this-development-secret-change-it-before-production}
+    expiration-seconds: ${JWT_EXPIRATION_SECONDS:3600}
+  cors:
+    origin: ${CORS_ORIGIN:http://localhost:5173}
